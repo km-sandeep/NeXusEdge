@@ -1,29 +1,18 @@
 from fastapi import FastAPI
 
+from app.database.database import Base, engine
+
+import app.models.device
+
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(
     title="NeXusEdge API",
-    description="Distributed Edge Intelligence Platform",
     version="1.0.0"
 )
 
 @app.get("/")
 def root():
     return {
-        "platform": "NeXusEdge",
-        "status": "Running",
-        "version": "1.0.0"
-    }
-
-@app.get("/health")
-def health():
-    return {
-        "status": "healthy"
-    }
-
-@app.get("/info")
-def info():
-    return {
-        "name": "NeXusEdge",
-        "device": "Raspberry Pi",
-        "api": "FastAPI"
+        "message": "NeXusEdge Running"
     }
