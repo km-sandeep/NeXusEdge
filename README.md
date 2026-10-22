@@ -1,5 +1,5 @@
-# GeoEdgeX
-GeoEdgeX/
+# NeXusEdge
+NeXusEdge/
 ├── docs/
 ├── architecture/
 ├── edge-node/
