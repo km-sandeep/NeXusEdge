@@ -1,4 +1,7 @@
-from pydantic import BaseModel
+
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict
 
 
 class DeviceCreate(BaseModel):
@@ -8,10 +11,14 @@ class DeviceCreate(BaseModel):
     ip_address: str
 
 
-class DeviceResponse(DeviceCreate):
-    id: int
-    status: str
+class DeviceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        from_attributes = True
+    id: int
+    name: str
+    device_type: str
+    location: str | None = None
+    ip_address: str | None = None
+    status: str
+    last_seen: datetime | None = None
 
